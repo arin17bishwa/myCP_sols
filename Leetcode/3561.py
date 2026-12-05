@@ -1,6 +1,9 @@
+from collections import deque
+
+
 class Solution:
     def resultingString(self, s: str) -> str:
-        arr: list[str] = []
+        arr: deque[str] = deque([])
 
         for ch in s:
             if arr:
