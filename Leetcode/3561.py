@@ -1,6 +1,5 @@
 class Solution:
     def resultingString(self, s: str) -> str:
-        ans = 0
         arr: list[str] = []
 
         for ch in s:
