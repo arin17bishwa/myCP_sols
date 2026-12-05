@@ -3,9 +3,7 @@ class Solution:
         arr: list[str] = []
 
         for ch in s:
-            if arr and (
-                abs(ord(arr[-1]) - ord(ch)) == 1 or (f"{arr[-1]}{ch}" in ("az", "za"))
-            ):
+            if arr and (abs(ord(arr[-1]) - ord(ch)) in (1, 25)):
                 arr.pop()
             else:
                 arr.append(ch)
