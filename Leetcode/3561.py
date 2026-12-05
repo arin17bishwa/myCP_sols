@@ -3,10 +3,12 @@ class Solution:
         arr: list[str] = []
 
         for ch in s:
-            if arr and (abs(ord(arr[-1]) - ord(ch)) in (1, 25)):
-                arr.pop()
-            else:
-                arr.append(ch)
+            if arr:
+                diff = abs(ord(arr[-1]) - ord(ch))
+                if diff == 1 or diff == 25:
+                    arr.pop()
+                    continue
+            arr.append(ch)
 
         return "".join(arr)
 
