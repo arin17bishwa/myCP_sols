@@ -5,8 +5,7 @@ class Solution:
 
         for ch in s:
             if arr and (
-                abs(ord(arr[-1]) - ord(ch)) == 1
-                or (sorted([arr[-1], ch]) == ["a", "z"])
+                abs(ord(arr[-1]) - ord(ch)) == 1 or (f"{arr[-1]}{ch}" in ("az", "za"))
             ):
                 arr.pop()
             else:
