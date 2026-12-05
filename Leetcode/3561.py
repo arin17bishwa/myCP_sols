@@ -11,19 +11,3 @@ class Solution:
             arr.append(ch)
 
         return "".join(arr)
-
-
-def main():
-    obj = Solution()
-
-    s = "abc"
-    # s = "adcb"
-    # s = "zadb"
-
-    ans = obj.resultingString(s)
-
-    print(ans)
-
-
-if __name__ == "__main__":
-    main()
