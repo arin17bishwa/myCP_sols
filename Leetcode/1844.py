@@ -6,13 +6,18 @@ class Solution:
             return chr((ord(c) + x))
 
         ans: list[str] = []
-        for idx, ele in enumerate(s):
-            if idx % 2 == 0:
-                ans.append(ele)
-            else:
-                ans.append(shift(s[idx - 1], int(ele)))
+        # for idx, ele in enumerate(s):
+        #     if idx % 2 == 0:
+        #         ans.append(ele)
+        #     else:
+        #         ans.append(shift(s[idx - 1], int(ele)))
 
-        return "".join(ans)
+        return "".join(
+            map(
+                lambda idx: s[idx] if idx & 1 == 0 else shift(s[idx - 1], int(s[idx])),
+                range(n),
+            )
+        )
 
 
 def main():
