@@ -3,7 +3,7 @@ class Solution:
         n = len(s)
 
         def shift(c: str, x: int) -> str:
-            return chr(97 + ((ord(c) + x - 97) % 26))
+            return chr((ord(c) + x))
 
         ans: list[str] = []
         for idx, ele in enumerate(s):
