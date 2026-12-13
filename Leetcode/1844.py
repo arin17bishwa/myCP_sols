@@ -8,17 +8,3 @@ class Solution:
                 range(len(s)),
             )
         )
-
-
-def main():
-    obj = Solution()
-
-    s = "a1c1e1"
-
-    ans = obj.replaceDigits(s)
-
-    print(ans)
-
-
-if __name__ == "__main__":
-    main()
