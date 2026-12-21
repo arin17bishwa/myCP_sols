@@ -5,7 +5,7 @@ class Solution:
 
         n = len(arr)
         curr = 0
-        min_diff = 10**19
+        min_diff = 10**9
         ans = 0
 
         for idx in range(n - 1):
@@ -15,19 +15,3 @@ class Solution:
                 ans = idx
                 min_diff = curr_diff
         return n - 1 if total // n < min_diff else ans
-
-
-def main():
-    obj = Solution()
-
-    nums = [2, 5, 3, 9, 5, 3]
-    nums = [0]
-    nums = [0, 0, 0, 0, 0]
-
-    ans = obj.minimumAverageDifference(nums)
-
-    print(ans)
-
-
-if __name__ == "__main__":
-    main()
