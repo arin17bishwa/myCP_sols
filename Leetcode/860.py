@@ -19,19 +19,3 @@ class Solution:
             if required_change:
                 return False
         return True
-
-
-def main():
-    obj = Solution()
-
-    bills = [5, 5, 5, 10, 20]
-
-    bills = [5, 5, 10, 10, 20]
-
-    ans = obj.lemonadeChange(bills)
-
-    print(ans)
-
-
-if __name__ == "__main__":
-    main()
