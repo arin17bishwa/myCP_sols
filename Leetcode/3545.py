@@ -3,8 +3,12 @@ from collections import Counter
 
 class Solution:
     def minDeletion(self, s: str, k: int) -> int:
-        freq: list[int] = sorted(Counter(s).values())
-        return 0 if k>=len(freq) else sum(freq[: len(freq) - k])
+        freq: Counter[str] = Counter(s)
+        return (
+            0
+            if k >= len(freq)
+            else len(s) - sum(map(lambda x: x[1], freq.most_common(k)))
+        )
 
 
 def main():
@@ -13,11 +17,11 @@ def main():
     s = "abc"
     k = 2
 
-    # s = "aabb"
-    # k = 2
+    s = "aabb"
+    k = 2
 
-    # s = "yyyzz"
-    # k = 1
+    s = "yyyzz"
+    k = 1
 
     ans = obj.minDeletion(s, k)
 
