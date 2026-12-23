@@ -15,26 +15,8 @@ class Solution:
                 try:
                     curr_word = next(it)
                 except StopIteration:
-                    j=0
+                    j = 0
                     break
                 j = 0
                 m = len(curr_word)
-        return i == n and j==0
-
-
-def main():
-    obj = Solution()
-
-    s = "iloveleetcode"
-    words = ["i", "love", "leetcode", "apples"]
-
-    s = "iloveleetcode"
-    words = ["apples", "i", "love", "leetcode"]
-
-    ans = obj.isPrefixString(s, words)
-
-    print(ans)
-
-
-if __name__ == "__main__":
-    main()
+        return i == n and j == 0
