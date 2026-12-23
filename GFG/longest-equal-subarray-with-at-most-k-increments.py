@@ -28,24 +28,3 @@ class Solution:
             ans = max(head - tail + 1, ans)
 
         return ans
-
-
-def main():
-    obj = Solution()
-
-    arr = [2, 4, 8, 5, 9, 6]
-    k = 6
-
-    arr = [2, 2, 4]
-    k = 10
-
-    arr = [1, 2, 3, 4]
-    k = 2
-
-    ans = obj.longestEqualK(arr, k)
-
-    # print(ans)
-
-
-if __name__ == "__main__":
-    main()
