@@ -25,7 +25,6 @@ class Solution:
                 curr_sum -= arr[tail]
                 tail += 1
                 req_sum = mx * (head - tail + 1)
-            # print(tail, head, curr_sum)
             ans = max(head - tail + 1, ans)
 
         return ans
