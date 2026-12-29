@@ -3,18 +3,23 @@ from collections import deque
 
 class Solution:
     def isValid(self, s: str) -> bool:
-        closing_mapping = {
+        n = len(s)
+
+        closers = {
             ")": "(",
             "}": "{",
             "]": "[",
         }
-        st = deque([])
-        for ch in s:
-            if ch not in closing_mapping:
-                st.append(ch)
-            elif st and st[-1] == closing_mapping[ch]:
-                st.pop()
-            else:
-                return False
 
-        return not st
+        st = deque([])
+
+        for ch in s:
+            if ch not in closers:
+                st.append(ch)
+            else:
+                if not st or st[-1] != closers[ch]:
+                    return False
+                else:
+                    st.pop()
+
+        return len(st) == 0
