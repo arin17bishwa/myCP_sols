@@ -6,4 +6,6 @@ class Solution:
         arr = nums
         n = len(arr)
 
-        return sum((arr[i] if bin(i).count("1") == k else 0 for i in range(n)))
+        return sum(
+            (ele if bin(idx).count("1") == k else 0 for idx, ele in enumerate(arr))
+        )
