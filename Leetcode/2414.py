@@ -1,9 +1,8 @@
 class Solution:
     def longestContinuousSubstring(self, s: str) -> int:
         n = len(s)
-        ans = 1
         arr = tuple(map(ord, s))
-        head = 1
+        ans = head = 1
         tail = 0
 
         while head < n:
