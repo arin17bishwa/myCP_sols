@@ -1,12 +1,11 @@
 class Solution:
     def longestContinuousSubstring(self, s: str) -> int:
         n = len(s)
-        arr = tuple(map(ord, s))
         ans = head = 1
         tail = 0
 
         while head < n:
-            if arr[head] - 1 == arr[head - 1]:
+            if ord(s[head]) - 1 == ord(s[head - 1]):
                 ans = max(ans, head - tail + 1)
             else:
                 tail = head
