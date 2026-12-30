@@ -12,21 +12,3 @@ class Solution:
             head += 1
 
         return ans
-
-
-def main():
-    obj = Solution()
-
-    s = "abacaba"
-
-    # s = "abcde"
-
-    # s="yrpjofyzubfsiypfre"
-
-    ans = obj.longestContinuousSubstring(s)
-
-    print(ans)
-
-
-if __name__ == "__main__":
-    main()
