@@ -11,8 +11,5 @@ class Solution:
         prev = None
 
         while curr:
-            temp = curr.next
-            curr.next = prev
-            prev = curr
-            curr = temp
+            curr.next, prev, curr = prev, curr, curr.next
         return prev
