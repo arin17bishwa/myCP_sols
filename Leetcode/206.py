@@ -1,6 +1,3 @@
-from typing import Optional
-
-
 # Definition for singly-linked list.
 class ListNode:
     def __init__(self, val=0, next=None):
@@ -9,13 +6,14 @@ class ListNode:
 
 
 class Solution:
-    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:
-        if head is None:
-            return None
-
-        curr: Optional[ListNode] = head
-        prev: Optional[ListNode] = None
+    def reverseList(self, head: ListNode | None) -> ListNode | None:
+        dummy = ListNode(0, head)
+        curr = head
+        prev = None
 
         while curr:
-            curr.next, prev, curr = prev, curr, curr.next
+            temp = curr.next
+            curr.next = prev
+            prev = curr
+            curr = temp
         return prev
