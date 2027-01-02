@@ -3,10 +3,9 @@ from collections import defaultdict
 
 class Solution:
     def findFarmland(self, land: list[list[int]]) -> list[list[int]]:
-        ans: list[list[int]] = []
-        dirs = [[0, 1], [1, 0]]
+        dirs: tuple[tuple[int, int], ...] = ((0, 1), (1, 0))
 
-        def dfs(x: int, y: int, farm_number: int):
+        def dfs(x: int, y: int, farm_number: int) -> None:
             if not (0 <= x < m and 0 <= y < n) or seen[x][y] or land[x][y] != 1:
                 return
             top_edges[farm_number] = min(top_edges[farm_number], (x, y))
@@ -18,15 +17,20 @@ class Solution:
                 dfs(_x, _y, farm_number)
             return
 
-        top_edges: defaultdict = defaultdict(lambda: (10**6, 10**6))
-        bottom_edges: defaultdict = defaultdict(lambda: (0, 0))
+        top_edges: defaultdict[int, tuple[int, int]] = defaultdict(
+            lambda: (10**6, 10**6)
+        )
+        bottom_edges: defaultdict[int, tuple[int, int]] = defaultdict(lambda: (0, 0))
         m, n = len(land), len(land[0])
         seen = [[0] * n for _ in range(m)]
         it = iter(range(10**6))
+
         for i in range(m):
             for j in range(n):
                 if not seen[i][j] and land[i][j] == 1:
                     dfs(i, j, next(it))
+
+        ans: list[list[int]] = []
 
         for k in top_edges:
             r1, c1 = top_edges[k]
