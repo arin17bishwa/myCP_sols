@@ -1,11 +1,16 @@
 class Solution:
     def secondHighest(self, s: str) -> int:
-        digits = set()
+        digits = [0] * 10
 
         for ch in s:
             if ch.isdigit():
-                digits.add(int(ch))
+                digits[int(ch)] = 1
+        pos = 0
 
-        if len(digits) < 2:
-            return -1
-        return sorted(digits)[-2]
+        for i in range(9, -1, -1):
+            if digits[i]:
+                pos += 1
+            if pos == 2:
+                return i
+
+        return -1
