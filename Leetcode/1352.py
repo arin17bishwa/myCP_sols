@@ -19,10 +19,3 @@ class ProductOfNumbers:
 # obj = ProductOfNumbers()
 # obj.add(num)
 # param_2 = obj.getProduct(k)
-
-
-def main(): ...
-
-
-if __name__ == "__main__":
-    main()
